@@ -30,3 +30,5 @@ jobs:
           git add prices.json
           git diff --cached --quiet || git commit -m "цены $(date -u +%Y-%m-%d_%H:%M)"
           git push
+      - name: Сбросить кэш зеркала jsDelivr (страница «Отбор» читает цены через него)
+        run: curl -s "https://purge.jsdelivr.net/gh/adiltoktamys-eng/kaspi-prices@main/prices.json" || true
